@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Student Mutual Aid</title>
+    <link rel="stylesheet" href="https://cdn.staticfile.org/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #003865; --bg: #f0f2f5; }
+        body { background: var(--bg); font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 40px 20px; }
+        
+        .signup-card { 
+            background: white; padding: 40px; border-radius: 30px; 
+            box-shadow: 0 20px 60px rgba(0,56,101,0.15); 
+            width: 100%; max-width: 500px; border-top: 12px solid var(--primary); 
+        }
+        .signup-title { color: var(--primary); font-weight: 800; text-align: center; margin-bottom: 8px; font-size: 28px; }
+        .signup-subtitle { text-align: center; color: #718096; margin-bottom: 30px; font-size: 14px; }
+        
+        .field-wrapper { margin-bottom: 20px; }
+        .field-wrapper label { display: block; font-weight: 700; color: var(--primary); margin-bottom: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .field-wrapper input { 
+            width: 100%; padding: 12px 16px; border-radius: 12px; 
+            border: 1.5px solid #e2e8f0; transition: 0.3s; font-size: 14px; background: #fcfdfe;
+        }
+        .field-wrapper input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 4px rgba(0,56,101,0.08); background: white; }
+        
+        .helptext { display: block; font-size: 11px; color: #94a3b8; margin-top: 8px; line-height: 1.6; }
+        .helptext ul { padding-left: 15px; margin: 5px 0; list-style-type: disc; }
+        
+        .error-msg { color: #ef4444; font-size: 11px; margin-top: 6px; font-weight: 600; display: block; }
+
+        .btn-register { 
+            background: var(--primary); color: white; border: none; padding: 15px; 
+            border-radius: 15px; font-weight: 700; width: 100%; transition: 0.3s; 
+            margin-top: 10px; font-size: 16px; letter-spacing: 1px;
+        }
+        .btn-register:hover { background: #002a4d; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,56,101,0.2); }
+        
+        .card-footer { text-align: center; margin-top: 25px; border-top: 1px solid #f1f5f9; padding-top: 20px; font-size: 14px; }
+        .card-footer a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="signup-card">
+        <h2 class="signup-title">BECOME A MEMBER</h2>
+        <p class="signup-subtitle">Complete the form to join the mutual aid network</p>
+        
+        <form method="post" action="{% url 'signup' %}" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger" style="border-radius: 12px; font-size: 12px;">
+                    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="field-wrapper">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="helptext">
+                            {{ field.help_text|safe }}
+                        </div>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <span class="error-msg">
+                            <i class="glyphicon glyphicon-exclamation-sign"></i> {{ error }}
+                        </span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-register">CREATE ACCOUNT</button>
+        </form>
+        
+        <div class="card-footer">
+            <span style="color:#718096;">Already have an account?</span> 
+            <a href="{% url 'login' %}">Log In here</a>
+            <br><br>
+            <a href="{% url 'home' %}" style="font-size:12px; color:#a0aec0;">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
